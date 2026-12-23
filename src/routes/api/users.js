@@ -32,7 +32,10 @@ router.get('users-my-publications', '/my-publications', async (ctx) => {
 
 router.put('users-session', '/session', async (ctx) => {
   const { email, password } = ctx.request.body;
-  const user = await ctx.orm.user.findOne({ where: { email, password } });
+  const hasCredentials = typeof email === 'string' && typeof password === 'string';
+  const user = hasCredentials
+    ? await ctx.orm.user.findOne({ where: { email, password } })
+    : null;
   if (user) {
   	const token = await new Promise((resolve, reject) => {
       jwtSign(
