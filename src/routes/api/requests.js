@@ -11,7 +11,7 @@ router.post('request-api-new', '/new', async(ctx) => {
   ctx.assert(publicationId, 400, 'Missing data');
   ctx.assert(message, 400, 'Missing data');
   // Checkeo que la publicación exista
-  const publication = await ctx.orm.publication.findById(publicationId);
+  const publication = await ctx.orm.publication.findByPk(publicationId);
   ctx.assert(publication, 400, "Publication not found");
 
   // Revisar si puedo cambiar o no la publicacion
@@ -22,7 +22,7 @@ router.post('request-api-new', '/new', async(ctx) => {
     ctx.assert(false, 400, 'Cannot offer for this product')
   }
 
-  const user = await ctx.orm.user.findById(ctx.state.jwtdata.userId);
+  const user = await ctx.orm.user.findByPk(ctx.state.jwtdata.userId);
   // Checkeo que el item no haya sido ofrecido antes y que ya no se le haya hecho antes un request
   const allRequests = await user.getRequests();
 

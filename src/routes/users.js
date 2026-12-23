@@ -9,7 +9,7 @@ const { getInfoRequests, getUserTrades, getTradeInfo, getOnlyTrades } = require(
 const router = new KoaRouter();
 
 router.param('id', async (id, ctx, next) => {
-  const user = await ctx.orm.user.findById(ctx.params.id);
+  const user = await ctx.orm.user.findByPk(ctx.params.id);
   ctx.assert(user, 404);
   ctx.state.user = user;
   return next();
@@ -153,7 +153,7 @@ async function getStatics(orm, user) {
 
 router.get('users-show', '/:id', async (ctx) => {
   if (ctx.state.currentUser) {
-    const user = await ctx.orm.user.findById(ctx.params.id);
+    const user = await ctx.orm.user.findByPk(ctx.params.id);
     const publications = await user.getPublications();
     const requests = await user.getRequests();
     const mine_requests = await getInfoRequests(ctx, requests, "mine");
@@ -167,12 +167,12 @@ router.get('users-show', '/:id', async (ctx) => {
         var many = await pub.getRequests();
         request_counter += many.length;
         many.forEach(async (req) => {
-          var user_req = await ctx.orm.user.findById(req.userID);
+          var user_req = await ctx.orm.user.findByPk(req.userID);
           if (pub.state === 'gift') {
             var item_offered = null;
             var publication_offered = pub;
           } else {
-            var item_offered = await ctx.orm.item.findById(req.item_offered_id);
+            var item_offered = await ctx.orm.item.findByPk(req.item_offered_id);
             var publication_offered = await item_offered.getPublication();
           }
           requesting.push({'req_user': user_req, 'pub_offered': publication_offered, 'item_offered': item_offered, 'request': req})

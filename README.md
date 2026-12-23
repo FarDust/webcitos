@@ -11,7 +11,7 @@ Para acceder a la página del proyecto, ir al siguiente link: https://tradeaway.
 ### Standard Build
 * [PostgreSQL](https://github.com/IIC2513-2018-2/syllabus/wiki/Getting-Started#postgresql)
   * Se necesita una base de datos con nombre y usuario/contraseña como están configurados en `src/config/database.js`
-* [Node.js v10.9.0](https://github.com/IIC2513-2018-2/syllabus/wiki/Node.js) o superior
+* [Node.js v12.22](https://github.com/IIC2513-2018-2/syllabus/wiki/Node.js) (12.x)
 * [Yarn](https://yarnpkg.com)
 
 ## Configuración del proyecto

@@ -20,7 +20,7 @@ router.get('items', '/', async (ctx) => {
 });
 
 router.get('items-show', '/:id', async (ctx) => {
-  const item = await ctx.orm.item.findById(ctx.params.id);
+  const item = await ctx.orm.item.findByPk(ctx.params.id);
   ctx.body = _.pick(item, 'id', 'model', 'brand', 'aditional', 'state', 'category', 'screenSize', 'publication_id', 'image','createdAt');
 });
 

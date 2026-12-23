@@ -9,7 +9,7 @@ const router = new KoaRouter();
 const { isValidationError, getFirstErrors } = require('../lib/models/validation-error');
 
 router.param('id', async (id, ctx, next) => {
-  const publication = await ctx.orm.publication.findById(ctx.params.id);
+  const publication = await ctx.orm.publication.findByPk(ctx.params.id);
   ctx.assert(publication, 404);
   ctx.state.publication = publication;
   return next();
@@ -121,7 +121,7 @@ router.post('publications-create', '/', async (ctx) => {
 router.get('publications-show', '/:id', async (ctx) => {
   if (ctx.state.currentUser) {
     const publication = ctx.state.publication;
-    const user = await ctx.orm.user.findById(ctx.state.publication.userID);
+    const user = await ctx.orm.user.findByPk(ctx.state.publication.userID);
     const item = await ctx.state.publication.getItem();
     const requests = await publication.getRequests();
     let trade = null;
@@ -130,10 +130,10 @@ router.get('publications-show', '/:id', async (ctx) => {
     let publi_requests = {};
     let items_requests = {};
     await forEach(requests, async (req) => {
-      const user_req = await ctx.orm.user.findById(req.userID);
+      const user_req = await ctx.orm.user.findByPk(req.userID);
       users_requests[req.id] = user_req;
       if (req.item_offered_id) {
-        const item_req = await ctx.orm.item.findById(req.item_offered_id);
+        const item_req = await ctx.orm.item.findByPk(req.item_offered_id);
         const publi_req = await item_req.getPublication();
         items_requests[req.id] = item_req;
         publi_requests[req.id] = publi_req.id;

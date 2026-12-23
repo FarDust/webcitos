@@ -11,7 +11,7 @@ async function asyncForEach(array, callback) {
 }
 
 router.param('id', async (id, ctx, next) => {
-  const request = await ctx.orm.request.findById(ctx.params.id);
+  const request = await ctx.orm.request.findByPk(ctx.params.id);
   ctx.assert(request, 404);
   ctx.state.request = request;
   return next();
@@ -48,7 +48,7 @@ router.get('requests-mine', '/actualUser', async (ctx) => {
 
 router.get('requests-all', '/publications/:pid/', async (ctx) => {
   if (ctx.state.currentUser) {
-    const publication = await ctx.orm.publication.findById(ctx.params.pid);
+    const publication = await ctx.orm.publication.findByPk(ctx.params.pid);
     const allRequests = await publication.getRequests();
     const requests = await getInfoRequests(ctx, allRequests, "other");
 
@@ -69,7 +69,7 @@ router.get('requests-all', '/publications/:pid/', async (ctx) => {
 
 router.get('requests-new', '/publications/:pid/new', async (ctx) => {
   if (ctx.state.currentUser) {
-    const publication = await ctx.orm.publication.findById(ctx.params.pid);
+    const publication = await ctx.orm.publication.findByPk(ctx.params.pid);
     const user_items = [];
     const user_publications = await ctx.state.currentUser.getPublications();
     const allRequests = await ctx.orm.request.findAll();

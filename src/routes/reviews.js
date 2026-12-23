@@ -3,7 +3,7 @@ const KoaRouter = require('koa-router');
 const router = new KoaRouter();
 
 router.param('id', async (id, ctx, next) => {
-  const review = await ctx.orm.review.findById(ctx.params.id);
+  const review = await ctx.orm.review.findByPk(ctx.params.id);
   ctx.assert(review, 404);
   ctx.state.review = review;
   return next();

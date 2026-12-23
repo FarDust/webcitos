@@ -41,13 +41,13 @@ router.get('trades-new', 'new', (ctx) => {
 });
 
 router.post('trades-create', '/:id_request/:state', async (ctx) => {
-  const request = await ctx.orm.request.findById(ctx.params.id_request);
+  const request = await ctx.orm.request.findByPk(ctx.params.id_request);
   const trade = await request.getTrade();
   if (trade) {
     ctx.flashMessage.notice = 'It already has a trade in process!';
     ctx.redirect(ctx.router.url('requests-mine'));
   } else {
-    const publication = await ctx.orm.publication.findById(request.publication_id);
+    const publication = await ctx.orm.publication.findByPk(request.publication_id);
 
     if (publication.state === 'pendent') {
       ctx.flashMessage.notice = 'Another request already has a trade in process!';
@@ -57,7 +57,7 @@ router.post('trades-create', '/:id_request/:state', async (ctx) => {
       // Pongo mi publicacion en pendiente
       await publication.update({ state: 'pendent' }, { fields: ['state'] });
       // Pongo la publicacion del otro en pendiente
-      const other_item = await ctx.orm.item.findById(request.item_offered_id);
+      const other_item = await ctx.orm.item.findByPk(request.item_offered_id);
       if (other_item) {
         const other_publication = await other_item.getPublication();
         await other_publication.update({ state: 'pendent' }, { fields: ['state'] });
@@ -108,8 +108,8 @@ router.patch('trades-update', '/:id', async (ctx) => {
         { fields: ['state'] },
       );
     }
-    const request = await ctx.orm.request.findById(trade.id_request);
-    const publication = await ctx.orm.publication.findById(request.publication_id);
+    const request = await ctx.orm.request.findByPk(trade.id_request);
+    const publication = await ctx.orm.publication.findByPk(request.publication_id);
     if (ctx.request.body.state == 'concreted') {
       // dejar en traded la publicacion y cambiar dueño
       await publication.update({ state: 'traded'}, { fields: ['state'] });
@@ -138,7 +138,7 @@ router.patch('trades-update', '/:id', async (ctx) => {
 
       // dejar en inventory la otra publicacion y cambiar dueño
       if (request.item_offered_id) {
-        const item = await ctx.orm.item.findById(request.item_offered_id);
+        const item = await ctx.orm.item.findByPk(request.item_offered_id);
         const item_publication = await item.getPublication();
         await item_publication.update({ state: 'traded'}, { fields: ['state'] });
 
@@ -185,7 +185,7 @@ router.patch('trades-update', '/:id', async (ctx) => {
         // dejar en el estado anterior la publicacion
         await publication.update({ state: 'exchange' }, { fields: ['state'] });
         // dejar en el estado anterior la otra publicacion
-        const item = await ctx.orm.item.findById(request.item_offered_id);
+        const item = await ctx.orm.item.findByPk(request.item_offered_id);
         const item_publication = await item.getPublication();
         await item_publication.update({ state: 'exchange' }, { fields: ['state'] });
       } else {

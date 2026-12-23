@@ -11,7 +11,10 @@ router.get('session-new', '/new', ctx => ctx.render(
 
 router.put('session-create', '/', async (ctx) => {
   const { email, password } = ctx.request.body;
-  const user = await ctx.orm.user.findOne({ where: { email, password } });
+  const hasCredentials = typeof email === 'string' && typeof password === 'string';
+  const user = hasCredentials
+    ? await ctx.orm.user.findOne({ where: { email, password } })
+    : null;
   if (user) {
     ctx.session.currentUserId = user.id;
     ctx.flashMessage.notice = 'You are now logged in';
