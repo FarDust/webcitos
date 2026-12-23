@@ -1,5 +1,5 @@
 # Author: @FarDust -> Gabriel Andres Faundez Soto
-FROM node:10
+FROM node:12
 LABEL maintainer="gnfaundez@uc.cl"
 LABEL github="@fardust"
 WORKDIR /usr/app

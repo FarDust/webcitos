@@ -30,35 +30,35 @@
     "file-loader": "^2.0.0",
     "koa-webpack": "^5.1.0",
     "mini-css-extract-plugin": "^0.4.2",
-    "node-sass": "^4.5.3",
+    "node-sass": "^7.0.3",
     "nodemon": "^1.11.0",
-    "sass-loader": "^7.1.0",
+    "sass-loader": "^10.5.2",
     "style-loader": "^0.23.0",
-    "webpack": "^4.0.0",
+    "webpack": "^4.47.0",
     "webpack-asset-pipeline": "^1.1.1",
     "webpack-command": "^0.4.1"
   },
   "dependencies": {
     "@babel/polyfill": "^7.0.0",
     "@google-cloud/vision": "^0.23.0",
-    "axios": "^0.18.0",
+    "axios": "^0.36.0",
     "data-uri-to-buffer": "^2.0.0",
     "dotenv": "^6.1.0",
     "faker": "^4.1.0",
     "jsonapi-serializer": "^3.6.4",
-    "jsonwebtoken": "^8.4.0",
+    "jsonwebtoken": "^9.0.3",
     "koa": "^2.3.0",
     "koa-body": "^4.0.4",
     "koa-ejs": "^4.1.0",
     "koa-flash-message": "^0.1.6",
-    "koa-jwt": "^3.5.1",
+    "koa-jwt": "^4.0.4",
     "koa-logger": "^3.2.0",
     "koa-override-method": "^1.0.0",
     "koa-router": "^7.2.1",
     "koa-session": "^5.5.0",
     "koa-static": "^5.0.0",
-    "lodash": "^4.17.11",
-    "nodemailer": "^4.1.1",
+    "lodash": "^4.17.21",
+    "nodemailer": "^6.10.1",
     "p-iteration": "^1.1.7",
     "package.json": "^2.0.1",
     "pg": "^7.1.2",
@@ -69,11 +69,14 @@
     "react-dom": "^16.0.0",
     "react-hot-loader": "^4.3.4",
     "react-slick": "^0.23.2",
-    "sequelize": "^4.6.0",
-    "sequelize-cli": "^4.1.1",
+    "sequelize": "^5.22.5",
+    "sequelize-cli": "^5.5.1",
     "slick-carousel": "^1.8.1"
   },
+  "resolutions": {
+    "follow-redirects": "^1.16.0"
+  },
   "engines": {
-    "node": "^10.9.0"
+    "node": "^12.22.0"
   }
 }

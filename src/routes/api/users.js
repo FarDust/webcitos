@@ -10,14 +10,14 @@ function apiUrl(ctx, ...params) {
 
 router.get('users-me', '/me', async (ctx) => {
   ctx.assert(ctx.state.jwtdata, 401);
-  const user = await ctx.orm.user.findById(ctx.state.jwtdata.userId);
+  const user = await ctx.orm.user.findByPk(ctx.state.jwtdata.userId);
   ctx.assert(ctx.state.jwtdata, 403);
   ctx.body = user;
 });
 
 router.get('users-my-publications', '/my-publications', async (ctx) => {
   ctx.assert(ctx.state.jwtdata, 401);
-  const user = await ctx.orm.user.findById(ctx.state.jwtdata.userId);
+  const user = await ctx.orm.user.findByPk(ctx.state.jwtdata.userId);
   ctx.assert(ctx.state.jwtdata, 403);
   const publications = await user.getPublications();
   const publicationsJSON = publications.map(publi => ({

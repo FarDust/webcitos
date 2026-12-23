@@ -20,7 +20,7 @@ router.get('publications', '/', async (ctx) => {
 });
 
 router.get('publications-show', '/:id', async (ctx) => {
-  const publication = await ctx.orm.publication.findById(ctx.params.id);
+  const publication = await ctx.orm.publication.findByPk(ctx.params.id);
   ctx.body = _.pick(publication, 'id', 'title', 'description', 'state', 'userID', 'createdAt');
 });
 

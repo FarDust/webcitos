@@ -1,7 +1,7 @@
 const { forEach } = require('p-iteration');
 
 async function getTradeInfo(id, ctx) {
-  const trade = await ctx.orm.trade.findById(id);
+  const trade = await ctx.orm.trade.findByPk(id);
   trade.publication = await ctx.orm.publication.findOne(
     {
       include: [
@@ -54,21 +54,21 @@ module.exports = {
         const trad = await req.getTrade();
         aux.trade = trad;
         if (!trad || trad.state !== 'concreted') {
-          const itm = await ctx.orm.item.findById(req.item_offered_id);
+          const itm = await ctx.orm.item.findByPk(req.item_offered_id);
           aux.item = itm;
           // Aquí quiero el usuario de la publicacion del request, la publicacion del
           // request y el item ofrecido por mi hacia ellos
           if (category === "mine") {
-            const publ = await ctx.orm.publication.findById(req.publication_id);
+            const publ = await ctx.orm.publication.findByPk(req.publication_id);
             aux.publication = publ;
-            const usr = await ctx.orm.user.findById(publ.userID);
+            const usr = await ctx.orm.user.findByPk(publ.userID);
             aux.user = usr;
           }
           // Aquí quiero el usuario y el item del request, mientras quiero la publicacion
           // del item del request
           else
           {
-            const usr = await ctx.orm.user.findById(req.userID);
+            const usr = await ctx.orm.user.findByPk(req.userID);
             aux.user = usr;
             try {
               const publ = await itm.getPublication();
@@ -168,12 +168,12 @@ module.exports = {
           trade.other_publication = null;
           if (req.item_offered_id) {
             trade.is_gift = false;
-            trade.item = await ctx.orm.item.findById(req.item_offered_id);
+            trade.item = await ctx.orm.item.findByPk(req.item_offered_id);
           } else {
             trade.is_gift = true;
             trade.item = null;
           }
-          trade.other_user = await ctx.orm.user.findById(req.userID);
+          trade.other_user = await ctx.orm.user.findByPk(req.userID);
           trades.push(trade);
         }
       });
@@ -187,12 +187,12 @@ module.exports = {
         trade.my_publication = null;
         if (req.item_offered_id) {
           trade.is_gift = false;
-          trade.item = await ctx.orm.item.findById(req.item_offered_id);
+          trade.item = await ctx.orm.item.findByPk(req.item_offered_id);
         } else {
           trade.is_gift = true;
           trade.item = null;
         }
-        trade.other_user = await ctx.orm.user.findById(publication.userID);
+        trade.other_user = await ctx.orm.user.findByPk(publication.userID);
         trades.push(trade);
       }
     });

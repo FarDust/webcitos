@@ -4,7 +4,7 @@ const cloudStorage = require('../lib/cloud-storage');
 const router = new KoaRouter();
 
 router.param('id', async (id, ctx, next) => {
-  const item = await ctx.orm.item.findById(ctx.params.id);
+  const item = await ctx.orm.item.findByPk(ctx.params.id);
   ctx.assert(item, 404);
   ctx.state.item = item;
   return next();
